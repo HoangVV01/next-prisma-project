@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// schema.prisma
+model User {
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
+  name     String?
+  contents Content[] // a user can author many contents
+}
+
+model Content {
+  id          Int      @id @default(autoincrement())
+  title       String?
+  description String?
+  body        String?
+  url         String?
+  type        String?
+  authorId    Int?
+  author      User?    @relation(fields: [authorId], references: [id])
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
